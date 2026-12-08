@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Grafik — Beauty Salon</title>
+<style>
+            body {
+                margin: 0;
+                background: #faf7f5;
+                color: #30282a;
+                font-family: 'Segoe UI', Arial, sans-serif;
+            }
+
+            .container {
+                max-width: 1150px;
+                margin: 35px auto;
+                padding: 0 20px;
+            }
+
+            .header {
+                background: linear-gradient(
+                    110deg, #f6dcd5, #eee0f8
+                );
+                border-radius: 22px;
+                padding: 30px;
+                margin-bottom: 25px;
+            }
+
+            .header h1 {
+                margin: 8px 0;
+                font-size: 32px;
+            }
+
+            .subtitle {
+                color: #8a6864;
+            }
+
+            .card {
+                background: white;
+                padding: 25px;
+                margin-bottom: 22px;
+                border: 1px solid #efe2dd;
+                border-radius: 20px;
+                box-shadow: 0 8px 25px #00000008;
+            }
+
+            .filter {
+                display: flex;
+                gap: 12px;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+
+            input {
+                padding: 12px;
+                border-radius: 10px;
+                border: 1px solid #e6d5cf;
+                font: inherit;
+            }
+
+            button, .button {
+                display: inline-block;
+                background: #bd897b;
+                color: white;
+                padding: 12px 18px;
+                border: 0;
+                border-radius: 10px;
+                text-decoration: none;
+                font-weight: 600;
+                cursor: pointer;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            th {
+                background: #faf0ec;
+                color: #906b61;
+                text-align: left;
+            }
+
+            th, td {
+                padding: 15px;
+                border-bottom: 1px solid #f0e6e2;
+            }
+
+            .tablewrap {
+                overflow-x: auto;
+            }
+
+            .status {
+                display: inline-block;
+                padding: 7px 11px;
+                border-radius: 30px;
+                font-size: 12px;
+                font-weight: 700;
+                background: #e9def8;
+                color: #78539a;
+            }
+
+            .done {
+                background: #dff3e7;
+                color: #347452;
+            }
+
+            .cancel {
+                background: #f9e0df;
+                color: #a54e52;
+            }
+
+            .back {
+                text-decoration: none;
+                color: #956b64;
+                font-weight: 700;
+            }
+
+            @media(max-width:600px) {
+                .container { margin: 15px auto; }
+                .header { padding: 20px; }
+            }
+
+/* Menu boczne — Grafik */
+
+.salon-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    overflow-y: auto;
+    background: #2b2325;
+    color: white;
+    padding: 25px 15px;
+    box-sizing: border-box;
+}
+
+.salon-logo {
+    font-size: 21px;
+    font-weight: 800;
+    padding: 12px 15px 28px;
+    border-bottom: 1px solid #54464a;
+    margin-bottom: 20px;
+}
+
+.salon-logo small {
+    display: block;
+    color: #cbb5ae;
+    font-size: 11px;
+    font-weight: 400;
+    margin-top: 5px;
+}
+
+.salon-sidebar nav a {
+    display: block;
+    padding: 14px 16px;
+    margin-bottom: 6px;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.salon-sidebar nav a:hover {
+    background: #47383b;
+}
+
+.salon-sidebar nav a.active {
+    background: #e0b9aa;
+    color: #282024;
+    font-weight: 700;
+}
+
+.container {
+    margin: 35px 35px 35px 275px;
+    max-width: none;
+}
+
+@media (max-width: 800px) {
+    .salon-sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .container {
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+}
+
+        </style>
+</head>
+<body>
+<aside class="salon-sidebar">
+<div class="salon-logo">
+        Beauty Salon
+        <small>Panel administracyjny</small>
+</div>
+<nav>
+<a href="index.html">⌂ Panel główny</a>
+<a href="clients.html">♙ Klienci</a>
+<a href="employees.html">✦ Pracownicy</a>
+<a href="appointments.html">▣ Wizyty</a>
+<a href="services.html">♡ Usługi</a>
+<a class="active" href="schedule.html">◷ Grafik</a>
+<a href="payments.html">zł Płatności</a>
+<a href="reports.html">▥ Raporty</a>
+</nav>
+</aside>
+<div class="container"><div style="background:#f5e9e5;color:#503b36;border:1px solid #d8b8ac;padding:12px 16px;border-radius:10px;margin:12px 0;font:14px Segoe UI, sans-serif">Wersja demonstracyjna • Dane fikcyjne • Bez połączenia z SQL Server • Zapis i edycja wyłączone.</div>
+<div class="header">
+<a class="back" href="index.html">
+                ← Panel główny
+            </a>
+<h1>Grafik wizyt ✦</h1>
+<div class="subtitle">
+                Harmonogram pracy i rezerwacje salonu
+            </div>
+</div>
+<section class="card">
+<h2>Wybierz datę</h2>
+<form class="filter" method="GET">
+<input name="date" type="date" value=""/>
+<button type="submit">Pokaż wizyty</button>
+<a class="button" href="schedule.html">
+                    Wszystkie wizyty
+                </a>
+</form>
+</section>
+<section class="card">
+<h2>Harmonogram rezerwacji</h2>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Godzina</th>
+<th>Klient</th>
+<th>Pracownik</th>
+<th>Usługa</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-08</td>
+<td>10:00</td>
+<td>Anna Przykładowa</td>
+<td>Ewa Demo</td>
+<td>Manicure hybrydowy</td>
+<td>
+<span class="status done">
+                                Zakończona
+                            </span>
+</td>
+</tr>
+<tr>
+<td>2026-12-08</td>
+<td>12:00</td>
+<td>Maria Testowa</td>
+<td>Marta Demo</td>
+<td>Pielęgnacja twarzy</td>
+<td>
+<span class="status">
+                                Zaplanowana
+                            </span>
+</td>
+</tr>
+<tr>
+<td>2026-12-08</td>
+<td>15:00</td>
+<td>Julia Demonstracyjna</td>
+<td>Olga Demo</td>
+<td>Strzyżenie damskie</td>
+<td>
+<span class="status">
+                                Zaplanowana
+                            </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<script>document.querySelector("form.filter").addEventListener("submit",function(e){e.preventDefault();let d=this.querySelector("input").value;document.querySelectorAll("tbody tr").forEach(r=>r.hidden=!!d&&r.cells[0].textContent.trim()!==d);});</script></body>
+</html>
